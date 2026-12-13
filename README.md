@@ -2,6 +2,9 @@
 Next.Js Project for Practice <br>
 Landing Page of Website![Landing Page of My Portfolio](/public/Pages/UpdatedLandingPage.PNG)
 
+## Node.js
+Use Node.js 22 for local development. The Netlify project runtime selects the Node.js version for deploys.
+
 ## Tool
 VS Code
 ## Languages and Frameworks
