@@ -1,7 +1,51 @@
-import React, { useState } from 'react';
-import Head from 'next/head';
-import { motion } from 'framer-motion';
-import SocialLogo from './Components/logo/Logo';
+import React, { useState } from "react";
+import Head from "next/head";
+import Image from "next/image";
+import { motion } from "framer-motion";
+import {
+  FaArrowRight,
+  FaCopy,
+  FaDownload,
+  FaExternalLinkAlt,
+  FaGithub,
+  FaKaggle,
+  FaLinkedinIn,
+} from "react-icons/fa";
+import { HiOutlineMail } from "react-icons/hi";
+
+const projects = [
+  {
+    title: "SWiM3 Waste Mapping",
+    category: "Computer vision",
+    description:
+      "A 6,429-image waste dataset with 25,234 annotations, built for intelligent solid-waste mapping.",
+    image: "/Projects/sample1.png",
+  },
+  {
+    title: "Smart Waste Classification",
+    category: "Edge AI",
+    description:
+      "Explainable, real-time waste classification deployed on Raspberry Pi for practical edge inference.",
+    image: "/Projects/sample2.png",
+  },
+  {
+    title: "Visual Safety Intelligence",
+    category: "Deep learning",
+    description:
+      "An industrial scene-understanding pipeline for identifying safety risks and improving response.",
+    image: "/Projects/sample3.png",
+  },
+];
+
+const skills = [
+  "Computer Vision",
+  "Deep Learning",
+  "MLOps",
+  "Edge AI",
+  "FastAPI",
+  "Python",
+  "OpenCV",
+];
 
 export default function Home() {
   const interests = ["Machine Learning", "Data Engineering"];
@@ -40,7 +84,7 @@ export default function Home() {
     {
       title: "An Explainable and Edge-Deployable Deep Learning Framework for Smart Waste Classification",
       publishedAt: "Journal",
-      status: "In Progress",
+      status: "In Review",
       description: "Designed and deployed a deep learning-based smart waste classification system on a Raspberry Pi, enabling edge inference. Conducted a comparative study of state-of-the-art object detection models to identify the most effective architecture for real-time performance. Integrated explainable AI techniques to interpret model predictions."
     },
   ];
@@ -212,7 +256,7 @@ export default function Home() {
               <h2>Building, teaching, and learning.</h2>
             </div>
             <div className="timeline">
-              {experience.map((item) => (
+              {experienceList.map((item) => (
                 <article className="timeline-item" key={`${item.company}-${item.role}`}>
                   <div className="timeline-meta">
                     <span>{item.period}</span>
