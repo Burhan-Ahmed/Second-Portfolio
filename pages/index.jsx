@@ -166,6 +166,7 @@ export default function Home() {
                       src={project.image}
                       alt=""
                       fill
+                      unoptimized
                       sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
                     />
                     <span>{String(index + 1).padStart(2, "0")}</span>

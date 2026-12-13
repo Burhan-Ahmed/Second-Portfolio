@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { useState } from "react";
 import { HiMenuAlt3, HiX } from "react-icons/hi";
 
@@ -10,9 +9,9 @@ export default function NavBar() {
   return (
     <header className="site-header">
       <div className="container nav-inner">
-        <Link href="/" className="nav-brand" onClick={closeMenu}>
+        <a href="#home" className="nav-brand" onClick={closeMenu}>
           BA<span>.</span>
-        </Link>
+        </a>
 
         <button
           className="menu-button"
