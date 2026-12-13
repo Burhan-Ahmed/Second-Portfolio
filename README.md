@@ -1,22 +1,25 @@
-# My Portfolio
-Next.Js Project for Practice <br>
-Landing Page of Website![Landing Page of My Portfolio](/public/Pages/UpdatedLandingPage.PNG)
+# Burhan Ahmed — Portfolio
 
-## Tool
-VS Code
-## Languages and Frameworks
-- NextJs
-+ Tailwind
-- Framer Motion
+Personal portfolio built with Next.js, React, and CSS.
 
-## Project was Created Via
-Next + Vite
+## Run locally
 
-## Directory Structure of Next.Js
-Watch this Video to Understand the Directory Struture of Next.Js [Click Here](https://www.youtube.com/watch?v=rxxIJTJ0wms)
+```bash
+npm install
+npm run dev
+```
 
-## Points to Ponder
-1. In Next.Js _app.js is your root path and index.Js is the component while in react it is opposite.
-2. flex is used to align the div on the canvas
-3. flex along with justify-center will make the content center along the x-axis
-4. flex along with items-center will make the content center along the y-axis
+Run `npm run build` to create a production build.
+
+## Project structure
+
+```text
+components/   Shared UI components
+data/         Portfolio content (projects, skills, experience)
+pages/        Next.js routes and app/document setup
+public/       Static images, favicon, and resume
+styles/       Global styles
+```
+
+Static images are served directly from `public/`. Keep asset paths and file-name
+capitalization consistent so they work on case-sensitive deployment platforms.
