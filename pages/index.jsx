@@ -45,154 +45,217 @@ export default function Home() {
     },
   ];
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText(email);
+  const copyEmail = async () => {
+    await navigator.clipboard.writeText(email);
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    window.setTimeout(() => setCopied(false), 1800);
   };
 
   return (
     <>
       <Head>
-        <title>Burhan Portfolio</title>
+        <title>Muhammad Burhan Ahmed | AI & Computer Vision</title>
+        <meta
+          name="description"
+          content="Portfolio of Muhammad Burhan Ahmed, Computer Vision and AI engineer."
+        />
       </Head>
 
-      <main className="flex flex-col items-center max-w-7xl mx-auto px-6 md:px-12 gap-10 pb-10 pt-52">
-
-        {/* Hero Section */}
-        <div className="flex flex-col md:flex-row items-center justify-center w-full gap-20">
-          {/* About Section */}
-          <motion.div
-            initial={{ opacity: 0, x: -100 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.9 }}
-            className="md:w-1/2 space-y-6 text-center md:text-left"
-          >
-            <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold">About Me</h1>
-            <p className="text-base sm:text-lg leading-relaxed">
-              A <span className="text-Bblue-500 font-semibold">Computer Engineering</span> graduate from
-              <span className="text-Bblue-500 font-semibold"> Air University, Islamabad</span>,
-              with expertise in Computer Vision and API Development.
-              Currently exploring deployment and AI to drive intelligent solutions.
-            </p>
-
-            {/* Full Name & Email with Copy */}
-            <div className="mt-4 flex items-center space-x-2 text-gray-600 font-medium">
-              <span className='border-b'>{email}</span>
-              <button
-                onClick={handleCopyEmail}
-                className="px-3 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 transition-all text-sm"
-              >
-                {copied ? "Copied!" : "Copy"}
-              </button>
-            </div>
-
-            {/* Interests */}
-            <div className="mt-6">
-              <h3 className="text-xl font-semibold mb-3">My Interests</h3>
-              <div className="flex flex-wrap gap-3">
-                {interests.map((interest, idx) => (
-                  <span
-                    key={idx}
-                    className="bg-blue-100 text-blue-700 px-4 py-2 rounded-full text-sm font-medium"
-                  >
-                    {interest}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
-
-          {/* Portrait Card */}
-          <motion.div
-            initial={{ opacity: 0, x: 100 }}
-            animate={{ opacity: 1, x: 0 }}
-            whileHover={{ y: -5, scale: 1.02 }}
-            transition={{ type: "spring", stiffness: 120, damping: 10, duration: 0.6 }}
-            className="md:w-1/2 max-w-md bg-white rounded-2xl p-10 flex flex-col items-center cursor-pointer shadow-[inset_0_12px_12px_rgba(0,0,0,0.15)]"
-          >
+      <main>
+        <section id="home" className="hero-section">
+          <div className="container hero-grid">
             <motion.div
-              className="w-56 h-56 md:w-64 md:h-64 mb-6 rounded-full overflow-hidden border-4 border-blue-500"
-              whileHover={{ rotate: 3, scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 120, damping: 10 }}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65 }}
+              className="hero-copy"
             >
-              <img src="./Home/me.png" alt="Burhan" className="w-full h-full object-cover" />
+              <p className="eyebrow"><span /> Available for opportunities</p>
+              <h1>
+                I build intelligent
+                <span> computer vision systems.</span>
+              </h1>
+              <p className="hero-lede">
+                Computer Engineering graduate specializing in deep learning,
+                production APIs, and edge-deployable AI solutions.
+              </p>
+
+              <div className="hero-actions">
+                <a className="button button-primary" href="#projects">
+                  Explore my work <FaArrowRight />
+                </a>
+                <a
+                  className="button button-secondary"
+                  href="/files/Muhammad_Burhan_Ahmed_Resume.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <FaDownload /> Download CV
+                </a>
+              </div>
+
+              <div className="hero-socials" aria-label="Social links">
+                <a href="https://www.linkedin.com/in/muhammad-burhan-ahmed-86ab7b10a/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+                  <FaLinkedinIn />
+                </a>
+                <a href="https://github.com/Burhan-Ahmed" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+                  <FaGithub />
+                </a>
+                <a href="https://www.kaggle.com/muhammadburhanahmed" target="_blank" rel="noopener noreferrer" aria-label="Kaggle">
+                  <FaKaggle />
+                </a>
+              </div>
             </motion.div>
 
-            <p className="text-black font-semibold mb-4 text-center">{fullName}</p>
-            <div className="w-full border-t border-gray-300 my-4"></div>
-
-            <div className="flex space-x-6">
-              <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/muhammad-burhan-ahmed-86ab7b10a/">
-                <SocialLogo logoname="fab fa-linkedin" bgColor="linkedin" />
-              </a>
-              <a target="_blank" rel="noopener noreferrer" href="https://github.com/Burhan-Ahmed">
-                <SocialLogo logoname="fab fa-github" bgColor="github" />
-              </a>
-              <a target="_blank" rel="noopener noreferrer" href="https://www.kaggle.com/muhammadburhanahmed">
-                <SocialLogo logoname="fab fa-kaggle" bgColor="black" />
-              </a>
-            </div>
-          </motion.div>
-        </div>
-
-        <div className="w-full border-t border-gray-300 my-4"></div>
-
-        {/* Experience Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          className="w-full md:w-3/4 space-y-6 text-left"
-        >
-          <h2 className="text-3xl font-bold mb-4">Experience</h2>
-          {experienceList.map((exp, idx) => (
-            <div key={idx} className="bg-gray-50 p-4 text-black rounded-lg mb-4 shadow-[inset_0_3px_6px_rgba(0,0,0,0.12)]">
-              <h3 className="text-xl font-semibold">{exp.role}</h3>
-              <p className="">
-                <span className='text-Bblue-500 font-semibold'>
-                  {exp.company}
-                </span>
-                | {exp.period}</p>
-              <p className="text-gray-700 mt-2">{exp.description}</p>
-            </div>
-          ))}
-        </motion.div>
-
-        {/* Research Work Section */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          className="w-full md:w-3/4 sppace-y-6 text-left"
-        >
-          <h2 className="text-3xl font-bold mb-4">Research Work</h2>
-          {researchWorkList.map((work, idx) => {
-            const statusColor =
-              work.status.toLowerCase().includes("done")
-                ? "text-green-600"
-                : work.status.toLowerCase().includes("progress")
-                  ? "text-amber-600"
-                  : "text-gray-500";
-            return (
-              <div
-                key={idx}
-                className="bg-gray-50 ps-4 py-4 text-black rounded-lg shadow-[inset_0_3px_6px_rgba(0,0,0,0.12)] mb-4"
-              >
-                <h3 className="text-xl font-semibold mb-1">Paper Title: {work.title}</h3>
-                <p className="text-gray-500 text-sm mb-1">
-                  <span className="font-medium">Published At:</span> {work.publishedAt} |{" "}
-                  <span className="font-medium">Status:</span>{" "}
-                  <span className={statusColor}>{work.status}</span>
-                </p>
-                <p className="text-gray-700 mt-2">{work.description}</p>
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.7, delay: 0.12 }}
+              className="portrait-wrap"
+            >
+              <div className="portrait-frame">
+                <Image
+                  src="/Home/Me.jpeg"
+                  alt="Muhammad Burhan Ahmed"
+                  fill
+                  priority
+                  sizes="(max-width: 900px) 100vw, 45vw"
+                />
+                <div className="portrait-label">
+                  <strong>Based in Islamabad</strong>
+                  <span>Pakistan</span>
+                </div>
               </div>
-            );
-          })}
+            </motion.div>
+          </div>
+        </section>
 
+        <section id="about" className="section">
+          <div className="container">
+            <div className="section-heading">
+              <p>01 / About</p>
+              <h2>Turning visual data into useful intelligence.</h2>
+            </div>
+            <div className="about-grid">
+              <div>
+                <p className="about-lede">
+                  I’m a Computer Engineering graduate from Air University, focused on
+                  building practical AI systems that perform reliably beyond the notebook.
+                </p>
+                <p className="about-body">
+                  My work spans dataset development, model training, evaluation,
+                  explainability, API deployment, and real-time edge inference.
+                  I care about the complete pipeline—from the first annotation to a system people can use.
+                </p>
+                <button className="email-copy" onClick={copyEmail} type="button">
+                  <HiOutlineMail />
+                  <span>{email}</span>
+                  <FaCopy />
+                  <b>{copied ? "Copied" : "Copy"}</b>
+                </button>
+              </div>
+              <div className="skills-panel">
+                <p>Core expertise</p>
+                <div className="skill-list">
+                  {skills.map((skill) => (
+                    <span key={skill}>{skill}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
 
-        </motion.div>
+        <section id="projects" className="section section-tinted">
+          <div className="container">
+            <div className="section-heading split-heading">
+              <div>
+                <p>02 / Selected work</p>
+                <h2>Projects with purpose.</h2>
+              </div>
+              <a href="https://github.com/Burhan-Ahmed" target="_blank" rel="noopener noreferrer">
+                View GitHub <FaExternalLinkAlt />
+              </a>
+            </div>
+            <div className="project-grid">
+              {projects.map((project, index) => (
+                <motion.article
+                  key={project.title}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  className="project-card"
+                >
+                  <div className="project-image">
+                    <Image
+                      src={project.image}
+                      alt=""
+                      fill
+                      sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+                    />
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                  </div>
+                  <p className="project-category">{project.category}</p>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
 
+        <section id="experience" className="section">
+          <div className="container experience-grid">
+            <div className="section-heading sticky-heading">
+              <p>03 / Experience</p>
+              <h2>Building, teaching, and learning.</h2>
+            </div>
+            <div className="timeline">
+              {experience.map((item) => (
+                <article className="timeline-item" key={`${item.company}-${item.role}`}>
+                  <div className="timeline-meta">
+                    <span>{item.period}</span>
+                    <strong>{item.company}</strong>
+                  </div>
+                  <div>
+                    <h3>{item.role}</h3>
+                    <p>{item.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="research" className="section section-dark">
+          <div className="container research-grid">
+            <div>
+              <p className="section-kicker">04 / Research</p>
+              <h2>Applied research for real-world environments.</h2>
+            </div>
+            <div className="research-card">
+              <span>In progress</span>
+              <h3>An Explainable and Edge-Deployable Deep Learning Framework for Smart Waste Classification</h3>
+              <p>
+                A comparative study of modern object detectors, Raspberry Pi deployment,
+                and explainable AI methods for interpretable edge inference.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <footer id="contact">
+          <div className="container footer-inner">
+            <div>
+              <p>Have a project in mind?</p>
+              <h2>Let’s build something intelligent.</h2>
+            </div>
+            <a className="button button-primary" href={`mailto:${email}`}>
+              <HiOutlineMail /> Get in touch
+            </a>
+          </div>
+        </footer>
       </main>
     </>
   );
