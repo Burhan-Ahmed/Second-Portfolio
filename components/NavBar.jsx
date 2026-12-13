@@ -9,10 +9,8 @@ export default function NavBar() {
   return (
     <header className="site-header">
       <div className="container nav-inner">
-        <a href="#home" className="nav-brand" onClick={closeMenu}>
-          BA<span>.</span>
-        </a>
-
+        <a />
+    
         <button
           className="menu-button"
           type="button"
