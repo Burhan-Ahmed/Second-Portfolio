@@ -9,7 +9,9 @@ export default function NavBar() {
   return (
     <header className="site-header">
       <div className="container nav-inner">
-        <a />
+        <a className="nav-brand" href="#home" aria-label="Go to home">
+          MB
+        </a>
     
         <button
           className="menu-button"
@@ -26,6 +28,7 @@ export default function NavBar() {
           <a href="#projects" onClick={closeMenu}>Work</a>
           <a href="#experience" onClick={closeMenu}>Experience</a>
           <a href="#research" onClick={closeMenu}>Research</a>
+          <a href="#credentials" onClick={closeMenu}>Credentials</a>
           <a
             className="nav-resume"
             href="/files/Muhammad_Burhan_Ahmed_Resume.pdf"

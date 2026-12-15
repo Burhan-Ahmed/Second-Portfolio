@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Head from "next/head";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { experience, projects, skills } from "@/data/portfolio";
+import { credentials, experience, projects, skills } from "@/data/portfolio";
 import {
   FaArrowRight,
   FaCopy,
@@ -11,6 +11,8 @@ import {
   FaGithub,
   FaKaggle,
   FaLinkedinIn,
+  FaMedium,
+  FaOrcid,
 } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 
@@ -49,8 +51,8 @@ export default function Home() {
                 <span> Machine Learning systems.</span>
               </h1>
               <p className="hero-lede">
-                Computer Engineering graduate specializing in deep learning,
-                production APIs and edge-deployable AI solutions.
+                Computer Engineering graduate building production APIs and
+                deploying AI on edge devices.
               </p>
 
               <div className="hero-actions">
@@ -74,8 +76,14 @@ export default function Home() {
                 <a href="https://github.com/Burhan-Ahmed" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                   <FaGithub />
                 </a>
+                <a href="https://orcid.org/my-orcid?orcid=0009-0007-9355-8570" target="_blank" rel="noopener noreferrer" aria-label="ORCID">
+                  <FaOrcid />
+                </a>
                 <a href="https://www.kaggle.com/muhammadburhanahmed" target="_blank" rel="noopener noreferrer" aria-label="Kaggle">
                   <FaKaggle />
+                </a>
+                <a href="https://medium.com/@burhan.ahmed60090" target="_blank" rel="noopener noreferrer" aria-label="Medium">
+                  <FaMedium />
                 </a>
               </div>
             </motion.div>
@@ -96,7 +104,6 @@ export default function Home() {
                   sizes="(max-width: 900px) 100vw, 45vw"
                 />
                 <div className="portrait-label">
-                  <strong>Based in Islamabad</strong>
                   <span>Pakistan</span>
                 </div>
               </div>
@@ -113,13 +120,13 @@ export default function Home() {
             <div className="about-grid">
               <div>
                 <p className="about-lede">
-                  I’m a Computer Engineering graduate from Air University, focused on
-                  building practical AI systems that perform reliably beyond the notebook.
+                  I specialize in machine learning and deep learning, with nearly two
+                  years of professional experience across software development, applied
+                  AI, and research-driven projects.
                 </p>
                 <p className="about-body">
-                  My work spans dataset development, model training, evaluation,
-                  explainability, API deployment, and real-time edge inference.
-                  I care about the complete pipeline—from the first annotation to a system people can use.
+                  My long-term goal is to become an AI researcher, exploring medical
+                  imaging and practical intelligent systems that address real-world needs.
                 </p>
                 <button className="email-copy" onClick={copyEmail} type="button">
                   <HiOutlineMail />
@@ -129,10 +136,31 @@ export default function Home() {
                 </button>
               </div>
               <div className="skills-panel">
-                <p>Core expertise</p>
-                <div className="skill-list">
-                  {skills.map((skill) => (
-                    <span key={skill}>{skill}</span>
+                <div className="skills-panel-heading">
+                  <div>
+                    <p className="skills-panel-title">Technical toolkit</p>
+                    <h3>My working stack</h3>
+                  </div>
+                  <span className="skills-total">
+                    {skills.reduce((total, group) => total + group.items.length, 0)} skills
+                  </span>
+                </div>
+                <div className="skill-groups">
+                  {skills.map((group, index) => (
+                    <section className="skill-group" key={group.category}>
+                      <div className="skill-group-heading">
+                        <span className="skill-group-index">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <h4>{group.category}</h4>
+                        <span className="skill-group-count">{group.items.length}</span>
+                      </div>
+                      <div className="skill-list">
+                        {group.items.map((skill) => (
+                          <span key={skill}>{skill}</span>
+                        ))}
+                      </div>
+                    </section>
                   ))}
                 </div>
               </div>
@@ -162,18 +190,46 @@ export default function Home() {
                   className="project-card"
                 >
                   <div className="project-image">
-                    <Image
-                      src={project.image}
-                      alt=""
-                      fill
-                      unoptimized
-                      sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
-                    />
+                    {project.image ? (
+                      <Image
+                        src={project.image}
+                        alt={project.imageAlt}
+                        fill
+                        unoptimized
+                        sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
+                      />
+                    ) : (
+                      <div
+                        className={`project-visual project-visual-${project.visual.variant}`}
+                        role="img"
+                        aria-label={project.visual.label}
+                      >
+                        <strong>{project.visual.title}</strong>
+                        <div>
+                          {project.visual.items.map((item) => (
+                            <span key={item}>{item}</span>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                     <span>{String(index + 1).padStart(2, "0")}</span>
                   </div>
                   <p className="project-category">{project.category}</p>
                   <h3>{project.title}</h3>
-                  <p>{project.description}</p>
+                  <p className="project-description">{project.description}</p>
+                  <div className="project-tags" aria-label="Project technologies">
+                    {project.technologies.map((technology) => (
+                      <span key={technology}>{technology}</span>
+                    ))}
+                  </div>
+                  <a
+                    className="project-link"
+                    href={project.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    View on GitHub <FaExternalLinkAlt />
+                  </a>
                 </motion.article>
               ))}
             </div>
@@ -184,7 +240,7 @@ export default function Home() {
           <div className="container experience-grid">
             <div className="section-heading sticky-heading">
               <p>03 / Experience</p>
-              <h2>Building, teaching, and learning.</h2>
+              <h2>Building, teaching and learning.</h2>
             </div>
             <div className="timeline">
               {experience.map((item) => (
@@ -209,13 +265,64 @@ export default function Home() {
               <p className="section-kicker">04 / Research</p>
               <h2>Applied research for real-world environments.</h2>
             </div>
-            <div className="research-card">
-              <span>In progress</span>
-              <h3>An Explainable and Edge-Deployable Deep Learning Framework for Smart Waste Classification</h3>
-              <p>
-                A comparative study of modern object detectors, Raspberry Pi deployment,
-                and explainable AI methods for interpretable edge inference.
-              </p>
+            <div className="research-list">
+              <article className="research-card">
+                <span>Publication</span>
+                <h3>SWiM3: Solid Waste Mapping Dataset</h3>
+                <p>
+                  Ahmed, M. B., Razzaq, J., &amp; Razeen, S. (2025).
+                  Presented at the 5th International Conference on Digital Futures
+                  and Transformative Technologies (ICoDT2). IEEE.
+                </p>
+                <a
+                  href="https://doi.org/10.1109/ICoDT269104.2025.11360732"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View DOI <FaExternalLinkAlt />
+                </a>
+              </article>
+              <article className="research-card">
+                <span>Book</span>
+                <h3>The Afghan Hitchhiker</h3>
+                <p>A published title available through Amazon.</p>
+                <a
+                  href="https://www.amazon.com/dp/B0HRP75CZL"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  View on Amazon <FaExternalLinkAlt />
+                </a>
+              </article>
+              <article className="research-card">
+                <span>In Review</span>
+                <h3>An Explainable and Edge-Deployable Deep Learning Framework for Smart Waste Classification</h3>
+                <p>
+                  A comparative study of modern object detectors, Raspberry Pi deployment,
+                  and explainable AI methods for interpretable edge inference.
+                </p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section id="credentials" className="section section-tinted">
+          <div className="container">
+            <div className="section-heading">
+              <p>05 / Certifications &amp; recognition</p>
+              <h2>Credentials built on practice.</h2>
+            </div>
+            <div className="credential-grid">
+              {credentials.map((credential) => (
+                <article className="credential-card" key={credential.title}>
+                  <div className="credential-topline">
+                    <span>{credential.issuer}</span>
+                    <span>{credential.type}</span>
+                  </div>
+                  <h3>{credential.title}</h3>
+                  <p>{credential.detail}</p>
+                </article>
+              ))}
             </div>
           </div>
         </section>
