@@ -32,7 +32,6 @@ export default function ProjectsSection() {
                     src={project.image}
                     alt={project.imageAlt}
                     fill
-                    unoptimized
                     sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
                   />
                 ) : (

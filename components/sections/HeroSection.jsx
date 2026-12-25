@@ -72,7 +72,6 @@ export default function HeroSection() {
               alt="Muhammad Burhan Ahmed"
               fill
               priority
-              unoptimized
               sizes="(max-width: 900px) 100vw, 45vw"
             />
             <div className="portrait-label"><span>Pakistan</span></div>

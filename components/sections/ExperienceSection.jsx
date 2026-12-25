@@ -20,7 +20,7 @@ export default function ExperienceSection() {
                       alt={`${item.company} logo`}
                       width={64}
                       height={64}
-                      unoptimized
+                      sizes="72px"
                     />
                   </div>
                 )}

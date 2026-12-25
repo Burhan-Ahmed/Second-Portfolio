@@ -13,7 +13,6 @@ export default function ResearchSection() {
             <span>Publication</span>
             <h3>SWiM3: Solid Waste Mapping Dataset</h3>
             <p>
-              Ahmed, M. B., Razzaq, J., &amp; Razeen, S. (2025).
               Presented at the 5th International Conference on Digital Futures
               and Transformative Technologies (ICoDT2). IEEE.
             </p>

@@ -16,7 +16,7 @@ export default function CredentialsSection() {
                 <div className="credential-issuer">
                   {credential.logo && (
                     <div className="credential-brand">
-                      <Image src={credential.logo} alt="" width={36} height={36} unoptimized />
+                      <Image src={credential.logo} alt="" width={36} height={36} sizes="32px" />
                     </div>
                   )}
                   <span>{credential.issuer}</span>

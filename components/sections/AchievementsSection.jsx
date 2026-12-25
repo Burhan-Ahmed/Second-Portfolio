@@ -26,7 +26,7 @@ export default function AchievementsSection() {
               <div className="achievement-topline">
                 <div className="achievement-brand" aria-label={`${achievement.title} mark`}>
                   {achievement.logo ? (
-                    <Image src={achievement.logo} alt="" width={44} height={44} unoptimized />
+                    <Image src={achievement.logo} alt="" width={60} height={60} sizes="60px" />
                   ) : (
                     <span>{achievement.mark}</span>
                   )}
