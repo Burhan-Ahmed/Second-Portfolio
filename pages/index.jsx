@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Head from "next/head";
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { credentials, experience, projects, skills } from "@/data/portfolio";
+import { achievements, credentials, experience, projects, skills } from "@/data/portfolio";
 import {
   FaArrowRight,
   FaCopy,
@@ -30,6 +30,7 @@ export default function Home() {
     <>
       <Head>
         <title>Muhammad Burhan Ahmed | AI & Computer Vision</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta
           name="description"
           content="Portfolio of Muhammad Burhan Ahmed, Computer Vision and AI engineer."
@@ -246,8 +247,21 @@ export default function Home() {
               {experience.map((item) => (
                 <article className="timeline-item" key={`${item.company}-${item.role}`}>
                   <div className="timeline-meta">
-                    <span>{item.period}</span>
-                    <strong>{item.company}</strong>
+                    {item.logo && (
+                      <div className="experience-brand">
+                        <Image
+                          src={item.logo}
+                          alt={`${item.company} logo`}
+                          width={64}
+                          height={64}
+                          unoptimized
+                        />
+                      </div>
+                    )}
+                    <div>
+                      <span>{item.period}</span>
+                      <strong>{item.company}</strong>
+                    </div>
                   </div>
                   <div>
                     <h3>{item.role}</h3>
@@ -306,17 +320,73 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="achievements" className="section">
+          <div className="container">
+            <div className="section-heading split-heading">
+              <div>
+                <p>05 / Honors &amp; Awards</p>
+                <h2>Recognition along the way.</h2>
+              </div>
+              <span className="achievement-count">{achievements.length} achievements</span>
+            </div>
+            <div className="achievement-grid">
+              {achievements.map((achievement, index) => (
+                <motion.article
+                  key={achievement.title}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.4, delay: Math.min(index * 0.04, 0.32) }}
+                  className="achievement-card"
+                >
+                  <div className="achievement-topline">
+                    <div className="achievement-brand" aria-label={`${achievement.title} mark`}>
+                      {achievement.logo ? (
+                        <Image
+                          src={achievement.logo}
+                          alt=""
+                          width={44}
+                          height={44}
+                          unoptimized
+                        />
+                      ) : (
+                        <span>{achievement.mark}</span>
+                      )}
+                    </div>
+                    <span>{achievement.category}</span>
+                  </div>
+                  <h3>{achievement.title}</h3>
+                  <p>{achievement.detail}</p>
+                </motion.article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="credentials" className="section section-tinted">
           <div className="container">
             <div className="section-heading">
-              <p>05 / Certifications &amp; recognition</p>
+              <p>06 / Certifications &amp; recognition</p>
               <h2>Credentials built on practice.</h2>
             </div>
             <div className="credential-grid">
               {credentials.map((credential) => (
                 <article className="credential-card" key={credential.title}>
                   <div className="credential-topline">
-                    <span>{credential.issuer}</span>
+                    <div className="credential-issuer">
+                      {credential.logo && (
+                        <div className="credential-brand">
+                          <Image
+                            src={credential.logo}
+                            alt=""
+                            width={36}
+                            height={36}
+                            unoptimized
+                          />
+                        </div>
+                      )}
+                      <span>{credential.issuer}</span>
+                    </div>
                     <span>{credential.type}</span>
                   </div>
                   <h3>{credential.title}</h3>

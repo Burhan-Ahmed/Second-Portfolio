@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Air University Neuroimaging Research Group">
+  <rect width="64" height="64" rx="12" fill="#fff"/>
+  <circle cx="32" cy="32" r="28" fill="#173b6c"/>
+  <path d="M32 15c-8 0-14 6-14 14 0 3 1 6 3 8-1 7 4 12 11 12 7 0 12-5 11-12 2-2 3-5 3-8 0-8-6-14-14-14z" fill="none" stroke="#fff" stroke-width="3"/>
+  <path d="M32 16v32M23 25c5 0 7 3 9 7M41 25c-5 0-7 3-9 7M21 38c4-2 7-1 11 2M43 38c-4-2-7-1-11 2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+  <rect x="9" y="50" width="46" height="8" rx="4" fill="#fff"/>
+  <text x="32" y="56" text-anchor="middle" fill="#173b6c" font-family="Arial, sans-serif" font-size="8" font-weight="800">NRG</text>
+</svg>

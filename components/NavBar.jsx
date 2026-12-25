@@ -28,6 +28,7 @@ export default function NavBar() {
           <a href="#projects" onClick={closeMenu}>Work</a>
           <a href="#experience" onClick={closeMenu}>Experience</a>
           <a href="#research" onClick={closeMenu}>Research</a>
+          <a href="#achievements" onClick={closeMenu}>Achievements</a>
           <a href="#credentials" onClick={closeMenu}>Credentials</a>
           <a
             className="nav-resume"
