@@ -115,9 +115,9 @@ a {
   align-items: center;
   padding: 118px 0 70px;
   background:
-    linear-gradient(90deg, rgba(37, 99, 235, 0.055) 1px, transparent 1px),
-    linear-gradient(rgba(37, 99, 235, 0.055) 1px, transparent 1px);
-  background-size: 64px 64px;
+    linear-gradient(90deg, #e5e9f0 1px, transparent 1px),
+    linear-gradient(#e5e9f0 1px, transparent 1px);
+  background-size: 104px 104px;
 }
 
 .hero-grid {
@@ -749,7 +749,10 @@ footer h2 {
 
 .section-dark {
   color: white;
-  background: var(--ink);
+  background:
+    radial-gradient(ellipse at 82% 16%, rgba(67, 90, 161, 0.22), transparent 38%),
+    radial-gradient(ellipse at 12% 88%, rgba(87, 68, 160, 0.15), transparent 34%),
+    var(--ink);
 }
 
 .research-grid {
@@ -770,9 +773,12 @@ footer h2 {
 
 .research-card {
   padding: 38px;
-  border: 1px solid #29324a;
+  border: 1px solid rgba(118, 145, 210, 0.2);
   border-radius: 16px;
-  background: #11182b;
+  background:
+    radial-gradient(circle at 92% 8%, rgba(118, 165, 255, 0.1), transparent 34%),
+    linear-gradient(140deg, rgba(39, 62, 115, 0.28), rgba(39, 35, 77, 0.2)),
+    rgba(17, 24, 43, 0.92);
 }
 
 .research-card span {
